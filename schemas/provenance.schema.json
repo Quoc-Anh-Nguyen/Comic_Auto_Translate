@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/provenance.schema.json",
+  "title": "Dataset source provenance record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["provenance_id", "source", "copyright_owner", "license_name", "commercial_use", "derivatives_allowed", "ml_training_allowed", "attribution_required", "share_alike_required", "permission_reference", "collected_at", "collected_by"],
+  "properties": {
+    "provenance_id": {"type": "string", "minLength": 1},
+    "source": {"type": "string", "minLength": 1},
+    "copyright_owner": {"type": ["string", "null"]},
+    "license_name": {"type": "string", "minLength": 1},
+    "commercial_use": {"enum": ["allowed", "not_allowed", "unknown"]},
+    "derivatives_allowed": {"enum": ["allowed", "not_allowed", "unknown"]},
+    "ml_training_allowed": {"enum": ["allowed", "not_allowed", "restricted", "unknown"]},
+    "attribution_required": {"type": "boolean"},
+    "attribution_text": {"type": ["string", "null"]},
+    "share_alike_required": {"type": "boolean"},
+    "permission_reference": {"type": ["string", "null"]},
+    "collected_at": {"type": "string", "format": "date"},
+    "collected_by": {"type": "string", "minLength": 1},
+    "notes": {"type": ["string", "null"]}
+  }
+}

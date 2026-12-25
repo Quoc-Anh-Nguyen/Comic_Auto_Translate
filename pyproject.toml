@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-comic-translator"
+version = "0.1.0"
+description = "A reproducible, human-in-the-loop English to Vietnamese comic translation pipeline."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = { text = "See repository data and model licensing notes" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = []
+
+[project.scripts]
+comic-validate-dataset = "comic_translator.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/comic_translator"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

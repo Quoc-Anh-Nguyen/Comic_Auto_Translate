@@ -1,0 +1,6 @@
+# Deliberately unselected in Sprint 1. Populate after license and language checks.
+base_model: null
+revision: null
+tokenizer_revision: null
+license: null
+selection_status: pending_pilot_and_license_review

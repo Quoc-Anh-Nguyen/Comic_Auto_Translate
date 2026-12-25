@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/page.schema.json",
+  "title": "Comic page pipeline record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "series_id", "chapter_id", "page_id", "image", "provenance", "elements"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "series_id": {"type": "string", "minLength": 1},
+    "chapter_id": {"type": "string", "minLength": 1},
+    "page_id": {"type": "string", "minLength": 1},
+    "image": {"type": "object", "required": ["path", "width", "height", "sha256"], "properties": {"path": {"type": "string"}, "width": {"type": "integer", "minimum": 1}, "height": {"type": "integer", "minimum": 1}, "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}}, "additionalProperties": false},
+    "provenance": {"type": "object", "required": ["source", "license", "permission_notes"], "properties": {"source": {"type": "string", "minLength": 1}, "license": {"type": "string", "minLength": 1}, "permission_notes": {"type": "string"}}, "additionalProperties": false},
+    "elements": {"type": "array", "items": {"type": "object"}}
+  }
+}

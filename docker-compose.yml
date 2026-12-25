@@ -1,0 +1,5 @@
+services:
+  dataset-validator:
+    build: .
+    volumes:
+      - ./data:/app/data:ro
